@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SMART MONEY</title>
+<meta name="application-name" content="SMC">
+<meta name="apple-mobile-web-app-title" content="SMC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0A0C10">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+// ── MANIFEST INLINE ──────────────────────────────────────────────────────────
+(function(){
+  const icon192 = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"><rect width="192" height="192" fill="#000"/><rect x="4" y="4" width="184" height="184" fill="none" stroke="#fff" stroke-width="3"/><text x="96" y="115" font-family="monospace" font-weight="bold" font-size="52" fill="#fff" text-anchor="middle">SMC</text></svg>`)}`;
+  const manifest = {
+    name: "SMART MONEY",
+    short_name: "SMC",
+    description: "Smart Money Concepts — Analyse SMC/ICT multi-timeframe",
+    start_url: "./",
+    display: "standalone",
+    background_color: "#0A0C10",
+    theme_color: "#0A0C10",
+    orientation: "portrait-primary",
+    icons: [
+      { src: icon192, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+      { src: icon192, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('link');
+  link.rel = 'manifest'; link.href = url;
+  document.head.appendChild(link);
+
+  // Apple icon inline
+  const iconLink = document.createElement('link');
+  iconLink.rel = 'apple-touch-icon';
+  iconLink.href = icon192;
+  document.head.appendChild(iconLink);
+})();
+</script>
+
+<style>
+/* ── RESET & ROOT ─────────────────────────────────────────────── */
+:root{
+  --bg:#0A0C10;
+  --s1:#12151B;
+  --s2:#171B22;
+  --s3:#1C2028;
+  --border:#232830;
+  --border2:#2E3440;
+  --text:#E8EAED;
+  --dim:#8B92A0;
+  --faint:#4D5360;
+  --green:#26C77A;
+  --red:#E8636B;
+  --amber:#E8A33D;
+  --violet:#A78BFA;
+  --blue:#60A5FA;
+  --teal:#4FD1C5;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;overscroll-behavior:none;}
+body{padding-bottom:80px;}
+::selection{background:rgba(255,255,255,.15);}
+
+/* ── SCROLLBAR ────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* ── TOP BAR ──────────────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;height:56px;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.topbar-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:.08em;color:var(--text);
+  line-height:1;
+}
+.topbar-logo span{color:var(--green);}
+.topbar-badge{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  border:1px solid var(--border2);border-radius:3px;
+  padding:2px 7px;color:var(--dim);letter-spacing:.1em;
+}
+
+/* ── WRAP ─────────────────────────────────────────────────────── */
+.wrap{max-width:800px;margin:0 auto;padding:18px 14px 0;}
+
+/* ── TABS NAV ─────────────────────────────────────────────────── */
+.tab-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:4px;margin-bottom:20px;
+  background:var(--s1);border-radius:10px;
+  padding:4px;border:1px solid var(--border);
+}
+.tab{
+  padding:10px 6px;text-align:center;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;
+  cursor:pointer;color:var(--faint);background:transparent;
+  border:none;border-radius:7px;
+  transition:color .15s,background .15s;
+}
+.tab.active{color:var(--text);background:var(--s2);}
+
+/* ── SECTION HEADING ──────────────────────────────────────────── */
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:4px;
+}
+.sec-head{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;
+  letter-spacing:.06em;margin-bottom:14px;
+}
+
+/* ── STEP INDICATOR ───────────────────────────────────────────── */
+.step{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;}
+.sn{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;
+  width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--green);color:var(--green);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.st{font-weight:700;font-size:13px;margin-bottom:2px;}
+.sd{font-size:11.5px;color:var(--dim);line-height:1.4;}
+
+hr{border:none;border-top:1px solid var(--border);margin:18px 0;}
+
+/* ── SLOTS ────────────────────────────────────────────────────── */
+.tf-slots{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.tf-slot{
+  border:1px solid var(--border);background:var(--s1);
+  border-radius:12px;overflow:hidden;
+}
+.tf-slot.loaded{border-color:var(--green);}
+.slot-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 13px;border-bottom:1px solid var(--border);
+  gap:10px;flex-wrap:wrap;
+}
+.slot-label{
+  font-family:'Bebas Neue',sans-serif;font-size:16px;
+  letter-spacing:.05em;color:var(--dim);white-space:nowrap;
+}
+.tf-slot.loaded .slot-label{color:var(--green);}
+.slot-hint{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;
+  color:var(--faint);font-weight:400;margin-left:4px;
+  font-family:'Space Grotesk',sans-serif;
+}
+.slot-tf-row{display:flex;gap:4px;flex-wrap:wrap;}
+.tf-btn{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;
+  padding:5px 11px;border:1px solid var(--border);
+  background:transparent;color:var(--faint);cursor:pointer;
+  transition:all .12s;border-radius:6px;
+}
+.tf-btn.active{border-color:var(--green);color:var(--green);background:rgba(38,199,122,.1);}
+.slot-dz{
+  padding:20px 14px;text-align:center;cursor:pointer;
+  background:transparent;border:none;transition:background .15s;
+}
+.slot-dz:hover{background:var(--s2);}
+.dz-icon{font-size:18px;color:var(--faint);margin-bottom:5px;}
+.tf-slot.loaded .dz-icon{color:var(--green);}
+.dz-title{font-size:13px;font-weight:600;color:var(--dim);}
+.dz-sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--faint);margin-top:3px;}
+input[type=file]{display:none;}
+.slot-preview{position:relative;line-height:0;}
+.slot-preview img{display:block;width:100%;height:120px;object-fit:cover;filter:brightness(.85);}
+.slot-clear{
+  position:absolute;top:6px;right:6px;
+  background:rgba(0,0,0,.85);border:1px solid var(--border2);
+  color:var(--text);font-size:12px;padding:3px 8px;cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;
+}
+.slot-clear:hover{border-color:var(--red);color:var(--red);}
+
+/* ── MAIN STAGE ───────────────────────────────────────────────── */
+.stage{display:none;margin-bottom:16px;}
+.stage.active{display:block;}
+.stage-label{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:6px;
+}
+.img-wrap{
+  position:relative;border:1px solid var(--border2);
+  background:#000;line-height:0;
+}
+.img-wrap img{display:block;width:100%;height:auto;}
+canvas#overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+
+/* ── PROMPT ───────────────────────────────────────────────────── */
+.slabel{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:6px;
+}
+.prompt-ta{
+  width:100%;background:var(--s1);color:var(--dim);
+  border:1px solid var(--border);
+  padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;
+  line-height:1.5;resize:none;min-height:64px;
+}
+.prompt-ta:focus{outline:none;border-color:var(--border2);}
+.json-ta{
+  width:100%;background:var(--s1);color:var(--text);
+  border:1px solid var(--border);
+  padding:11px 12px;font-family:'IBM Plex Mono',monospace;font-size:11px;
+  line-height:1.5;resize:vertical;min-height:110px;
+}
+.json-ta:focus{outline:none;border-color:var(--border2);}
+
+/* ── BUTTONS ──────────────────────────────────────────────────── */
+button{
+  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:12.5px;
+  border:none;padding:10px 16px;cursor:pointer;
+  transition:opacity .15s,transform .08s;
+}
+button:active{transform:scale(.98);}
+.btn-p{background:var(--text);color:var(--bg);flex:1;}
+.btn-p:hover{opacity:.88;}
+.btn-g{
+  background:transparent;color:var(--dim);
+  border:1px solid var(--border);flex:1;
+}
+.btn-g:hover{color:var(--text);border-color:var(--border2);}
+.btn-g.ok{color:var(--green);border-color:var(--green);}
+.btn-row{display:flex;gap:8px;margin-top:8px;}
+.btn-full{width:100%;}
+
+/* ── ERROR ────────────────────────────────────────────────────── */
+.err{
+  display:none;margin-top:10px;
+  border:1px solid var(--red);background:rgba(255,68,102,.06);
+  padding:10px 12px;font-size:11.5px;color:#FF8899;
+  font-family:'IBM Plex Mono',monospace;
+}
+.err.on{display:block;}
+
+/* ── RESULTS ──────────────────────────────────────────────────── */
+.results{display:none;flex-direction:column;gap:14px;}
+.results.on{display:flex;}
+
+/* ── BADGE INSTRUMENT ─────────────────────────────────────────── */
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 12px;border:1px solid var(--border2);
+  background:var(--s1);font-family:'IBM Plex Mono',monospace;font-size:11px;
+}
+.bdot{width:6px;height:6px;background:var(--teal);}
+.badge.synth .bdot{background:var(--violet);}
+.badge.synth .btype{color:var(--violet);}
+.btype{font-weight:600;}.bsep{color:var(--faint);}.binstr{color:var(--dim);}
+
+/* ── SCORE ────────────────────────────────────────────────────── */
+.score-wrap{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 15px;border:1px solid var(--border2);
+  background:var(--s1);
+}
+.score-circle{position:relative;width:56px;height:56px;flex-shrink:0;}
+.score-circle svg{transform:rotate(-90deg);}
+.score-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:20px;
+}
+.score-label{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;margin-bottom:3px;
+}
+.score-detail{font-size:11.5px;color:var(--dim);line-height:1.4;}
+.score-verdict{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;
+  padding:2px 8px;display:inline-block;margin-top:5px;font-weight:600;
+  border:1px solid;
+}
+
+/* ── MTF GRID ─────────────────────────────────────────────────── */
+.mtf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:4px;}
+.mtf-card{background:var(--s1);padding:11px;text-align:center;}
+.mtf-tf{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--faint);margin-bottom:4px;text-transform:uppercase;letter-spacing:.1em;}
+.mtf-bias{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.03em;}
+.mtf-note{font-size:10px;color:var(--dim);margin-top:3px;line-height:1.3;}
+
+/* ── READOUT ──────────────────────────────────────────────────── */
+.readout{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);overflow:hidden;
+}
+.rc{background:var(--s1);padding:12px 13px;}
+.rc-l{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:4px;
+}
+.rc-v{font-weight:700;font-size:13.5px;}
+.rc-v.m{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);font-weight:500;}
+
+/* ── SEC ──────────────────────────────────────────────────────── */
+.sec{display:flex;flex-direction:column;gap:8px;}
+.sec-title{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:.12em;text-transform:uppercase;
+  display:flex;align-items:center;gap:6px;
+}
+.sdot{width:5px;height:5px;}
+
+.grid{display:grid;grid-template-columns:1fr;gap:8px;}
+@media(min-width:540px){.grid.two{grid-template-columns:1fr 1fr;}}
+
+/* ── ZONE CARDS ───────────────────────────────────────────────── */
+.zcard{
+  border:1px solid var(--border);background:var(--s1);
+  padding:12px 13px;border-left:2px solid var(--border);
+  transition:background .12s;
+}
+.zcard.trap{border-left-color:var(--amber);}
+.zcard:hover{background:var(--s2);}
+.zh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px;}
+.zlabel{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;}
+.ztype{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--faint);text-transform:uppercase;}
+.zrow{font-size:11.5px;line-height:1.4;margin-top:4px;}
+.zrow .who{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--faint);display:block;margin-bottom:1px;
+}
+.zrow.sm .who{color:var(--amber);}
+.zrow.sc{margin-top:7px;padding-top:7px;border-top:1px solid var(--border);color:var(--dim);}
+.ctags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px;}
+.ctag{
+  font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+  padding:2px 7px;border:1px solid;
+}
+.srow{display:flex;align-items:center;gap:7px;}
+.sbars{display:flex;gap:3px;}
+.sbars span{width:12px;height:3px;background:var(--border);}
+.dl{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.03em;}
+
+/* ── CONFLUENCE ALERT ─────────────────────────────────────────── */
+.conf-alert{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 14px;border:1px solid var(--amber);
+  background:rgba(255,170,0,.05);
+}
+.conf-icon{font-size:16px;flex-shrink:0;}
+.conf-title{
+  font-weight:700;font-size:13px;color:var(--amber);margin-bottom:3px;
+}
+.conf-body{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#FFCC66;line-height:1.4;}
+
+/* ── SPIKE ────────────────────────────────────────────────────── */
+.spike{
+  display:flex;gap:10px;padding:12px 14px;
+  border:1px solid var(--red);
+  background:rgba(255,68,102,.05);
+  animation:spk 2s ease-in-out infinite;
+}
+@keyframes spk{0%,100%{border-color:var(--red);}50%{border-color:rgba(255,68,102,.2);}}
+.spd{font-weight:700;font-size:13px;color:var(--red);margin-bottom:2px;}
+.spn{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#FF8899;line-height:1.4;}
+
+/* ── RR ───────────────────────────────────────────────────────── */
+.rr-row{display:flex;gap:8px;flex-wrap:wrap;}
+.rr-card{
+  flex:1;min-width:80px;background:var(--s1);
+  border:1px solid var(--border);padding:11px 12px;text-align:center;
+}
+.rr-label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--faint);margin-bottom:4px;text-transform:uppercase;}
+.rr-val{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.03em;}
+
+/* ── LADDER ───────────────────────────────────────────────────── */
+.ladder{border:1px solid var(--border);background:var(--s1);overflow:hidden;}
+.lrow{
+  display:flex;gap:10px;padding:10px 13px;
+  border-bottom:1px solid var(--border);align-items:flex-start;
+}
+.lrow:last-child{border-bottom:none;}
+.ltag{font-family:'IBM Plex Mono',monospace;font-size:10px;width:72px;flex-shrink:0;padding-top:1px;}
+.llvl{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;margin-bottom:2px;}
+.lrsn{font-size:11px;color:var(--dim);line-height:1.35;}
+
+.reading{
+  border:1px solid var(--border);border-left:2px solid var(--text);
+  background:var(--s1);padding:14px 15px;
+  font-size:12.5px;line-height:1.65;color:var(--dim);
+}
+.inval{
+  border:1px solid rgba(255,68,102,.3);background:rgba(255,68,102,.05);
+  padding:12px 13px;font-size:11.5px;color:#FF8899;
+  font-family:'IBM Plex Mono',monospace;line-height:1.5;
+}
+.inval b{color:#FFB3C0;}
+
+/* ── JOURNAL ──────────────────────────────────────────────────── */
+.jlist{display:flex;flex-direction:column;gap:8px;}
+.jitem{
+  border:1px solid var(--border);background:var(--s1);
+  cursor:pointer;transition:background .12s;
+}
+.jitem:hover{background:var(--s2);}
+.jhead{display:flex;gap:10px;padding:12px 13px;align-items:center;}
+.jthumb{
+  width:58px;height:40px;object-fit:cover;
+  border:1px solid var(--border);flex-shrink:0;background:var(--border);
+}
+.jinfo{flex:1;min-width:0;}
+.jinstr{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;}
+.jdate{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--faint);margin-top:2px;}
+.jmeta{display:flex;gap:7px;margin-top:4px;flex-wrap:wrap;}
+.jtag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;padding:1px 7px;border:1px solid;}
+.jdel{
+  background:none;border:none;color:var(--faint);
+  font-size:15px;padding:4px 8px;cursor:pointer;flex-shrink:0;
+}
+.jdel:hover{color:var(--red);}
+.jempty{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--faint);
+  padding:32px 0;text-align:center;border:1px solid var(--border);
+}
+
+/* ── STATS ────────────────────────────────────────────────────── */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px;}
+@media(min-width:480px){.stats-grid{grid-template-columns:repeat(4,1fr);}}
+.stat-card{
+  background:var(--s1);border:1px solid var(--border);
+  padding:14px;text-align:center;
+}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.03em;margin-bottom:4px;}
+.stat-label{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.1em;}
+
+/* ── FOOTER ───────────────────────────────────────────────────── */
+footer{
+  max-width:800px;margin:28px auto 0;padding:0 14px 20px;
+  font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--faint);
+  border-top:1px solid var(--border);padding-top:14px;margin-top:28px;
+  line-height:1.6;
+}
+
+/* ── LEGEND ───────────────────────────────────────────────────── */
+.legend{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;}
+.leg{display:flex;align-items:center;gap:5px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--faint);}
+.leg-line{width:18px;height:1px;}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">SMART <span>MONEY</span></div>
+  <div class="topbar-badge">SMC · ICT · MTF</div>
+</div>
+
+<div class="wrap">
+
+<!-- TABS -->
+<div class="tab-row">
+  <button class="tab active" id="tabA" onclick="switchTab('analyse')">Analyse</button>
+  <button class="tab" id="tabJ" onclick="switchTab('journal')">Journal</button>
+  <button class="tab" id="tabS" onclick="switchTab('stats')">Stats</button>
+</div>
+
+<!-- ═══════════════════════════ ANALYSE ═══════════════════════════ -->
+<div id="pageA">
+
+<div class="legend" style="margin-bottom:16px;">
+  <div class="leg"><div class="leg-line" style="background:var(--green)"></div>BUY</div>
+  <div class="leg"><div class="leg-line" style="background:var(--red)"></div>SELL</div>
+  <div class="leg"><div class="leg-line" style="background:var(--amber)"></div>Piège</div>
+  <div class="leg"><div class="leg-line" style="background:var(--violet);border-top:1px dashed var(--violet);height:0;width:18px;"></div>SL</div>
+  <div class="leg"><div class="leg-line" style="background:var(--blue);border-top:1px dashed var(--blue);height:0;width:18px;"></div>TP</div>
+</div>
+
+<div class="step">
+  <div class="sn">1</div>
+  <div><div class="st">Charge tes graphiques (jusqu'à 3)</div>
+  <div class="sd">HTF = direction globale · MTF = zone d'entrée · LTF = trigger exact</div></div>
+</div>
+
+<!-- SLOTS -->
+<div class="tf-slots" id="tfSlots">
+  <!-- HTF -->
+  <div class="tf-slot" id="slot-htf">
+    <div class="slot-header">
+      <div class="slot-label">HTF <span class="slot-hint">Direction globale</span></div>
+      <div class="slot-tf-row" data-slot="htf">
+        <button class="tf-btn" data-tf="W1">W1</button>
+        <button class="tf-btn" data-tf="D1">D1</button>
+        <button class="tf-btn" data-tf="H4">H4</button>
+        <button class="tf-btn active" data-tf="H1">H1</button>
+      </div>
+    </div>
+    <div class="slot-dz" id="dz-htf">
+      <div class="dz-icon">◈</div>
+      <div class="dz-title">Graphique HTF</div>
+      <div class="dz-sub">PNG · JPG · Tap ou glisser</div>
+      <input type="file" id="fi-htf" accept="image/*">
+    </div>
+    <div class="slot-preview" id="prev-htf" style="display:none;">
+      <img id="img-htf" alt="">
+      <button class="slot-clear" onclick="clearSlot('htf')">✕</button>
+    </div>
+  </div>
+
+  <!-- MTF -->
+  <div class="tf-slot" id="slot-mtf">
+    <div class="slot-header">
+      <div class="slot-label">MTF <span class="slot-hint">Zone d'entrée</span></div>
+      <div class="slot-tf-row" data-slot="mtf">
+        <button class="tf-btn" data-tf="H4">H4</button>
+        <button class="tf-btn" data-tf="H1">H1</button>
+        <button class="tf-btn active" data-tf="M15">M15</button>
+        <button class="tf-btn" data-tf="M30">M30</button>
+      </div>
+    </div>
+    <div class="slot-dz" id="dz-mtf">
+      <div class="dz-icon">◈</div>
+      <div class="dz-title">Graphique MTF</div>
+      <div class="dz-sub">PNG · JPG · Tap ou glisser</div>
+      <input type="file" id="fi-mtf" accept="image/*">
+    </div>
+    <div class="slot-preview" id="prev-mtf" style="display:none;">
+      <img id="img-mtf" alt="">
+      <button class="slot-clear" onclick="clearSlot('mtf')">✕</button>
+    </div>
+  </div>
+
+  <!-- LTF -->
+  <div class="tf-slot" id="slot-ltf">
+    <div class="slot-header">
+      <div class="slot-label">LTF <span class="slot-hint">Trigger exact</span></div>
+      <div class="slot-tf-row" data-slot="ltf">
+        <button class="tf-btn" data-tf="M1">M1</button>
+        <button class="tf-btn active" data-tf="M5">M5</button>
+        <button class="tf-btn" data-tf="M15">M15</button>
+        <button class="tf-btn" data-tf="M30">M30</button>
+      </div>
+    </div>
+    <div class="slot-dz" id="dz-ltf">
+      <div class="dz-icon">◈</div>
+      <div class="dz-title">Graphique LTF</div>
+      <div class="dz-sub">PNG · JPG · Tap ou glisser</div>
+      <input type="file" id="fi-ltf" accept="image/*">
+    </div>
+    <div class="slot-preview" id="prev-ltf" style="display:none;">
+      <img id="img-ltf" alt="">
+      <button class="slot-clear" onclick="clearSlot('ltf')">✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- VUE PRINCIPALE -->
+<div class="stage" id="stage">
+  <div class="stage-label">Vue principale — zones superposées</div>
+  <div class="img-wrap" id="imgWrap">
+    <img id="preview" alt="">
+    <canvas id="overlay"></canvas>
+  </div>
+</div>
+
+<hr>
+
+<div class="step">
+  <div class="sn">2</div>
+  <div><div class="st">Copie le prompt → envoie à Claude avec ta capture</div>
+  <div class="sd">Attache l'image dans la conversation Claude et envoie le prompt.</div></div>
+</div>
+<div class="slabel">Prompt SMC adaptatif</div>
+<textarea class="prompt-ta" id="promptTa" readonly rows="3"></textarea>
+<div class="btn-row">
+  <button class="btn-g" id="copyBtn">Copier prompt</button>
+  <button class="btn-g" id="selBtn">Sélectionner</button>
+</div>
+
+<hr>
+
+<div class="step">
+  <div class="sn">3</div>
+  <div><div class="st">Colle le JSON de Claude</div>
+  <div class="sd">La machine visualise, score et calcule ton Risk/Reward.</div></div>
+</div>
+<div class="slabel">JSON Claude</div>
+<textarea class="json-ta" id="jsonTa" placeholder='{ "marketType": "...", "score": 72, ... }'></textarea>
+<div class="btn-row" style="margin-top:10px;">
+  <button class="btn-p btn-full" id="renderBtn">▶ Visualiser l'analyse</button>
+</div>
+<div class="err" id="errBox"></div>
+
+<hr id="resDivider" style="display:none;">
+<div class="results" id="results"></div>
+<div style="display:none;margin-top:10px;" id="saveWrap">
+  <button class="btn-g btn-full" id="saveBtn">◈ Sauvegarder cette analyse</button>
+</div>
+<button class="btn-g btn-full" id="resetBtn" style="display:none;margin-top:8px;">↺ Nouvelle analyse</button>
+
+</div><!-- /pageA -->
+
+<!-- ═══════════════════════════ JOURNAL ═══════════════════════════ -->
+<div id="pageJ" style="display:none;">
+  <div class="eyebrow">Historique</div>
+  <div class="sec-head">JOURNAL DES ANALYSES</div>
+  <div class="jlist" id="jlist"></div>
+</div>
+
+<!-- ═══════════════════════════ STATS ═══════════════════════════ -->
+<div id="pageS" style="display:none;">
+  <div class="eyebrow">Performance</div>
+  <div class="sec-head">MES STATISTIQUES</div>
+  <div class="stats-grid" id="statsGrid"></div>
+  <div class="slabel" style="margin-bottom:8px;">Derniers trades avec résultat</div>
+  <div class="jlist" id="statsJlist"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  SMART MONEY · SMC/ICT Terminal · Analyse probabiliste · Pas un conseil financier<br>
+  Multi-Timeframe · Score de confluences · Stop Loss · Risk/Reward · Journal
+</footer>
+
+<!-- ════════════════════════════ SCRIPT ════════════════════════════ -->
+<script>
+'use strict';
+
+// ── PROMPT ────────────────────────────────────────────────────────
+function buildPrompt(tf, imgCount){
+  const multi = imgCount > 1;
+  const imgInstr = multi
+    ? `Tu reçois ${imgCount} captures dans l'ordre : ${tf}. Analyse-les en top-down : commence par le HTF pour le bias, puis le MTF pour la zone d'entrée, puis le LTF pour le trigger exact.`
+    : `Tu reçois 1 capture de graphique (${tf||'timeframe non précisé'}).`;
+
+  return `Tu es un analyste Smart Money d'élite. Tu lis les graphiques selon SMC/ICT : BOS, CHoCH, Order Blocks, Breaker Blocks, Mitigation Blocks, FVG, Liquidity Pools, EQH/EQL, Premium/Discount, Inducement, Stop Hunt.
+
+Tu lis aussi les INDICES SYNTHÉTIQUES Deriv : Volatility Index (10/25/50/75/100), Boom 300/500/1000, Crash 300/500/1000, Step Index, Jump Index — flux algorithmiques.
+
+${imgInstr}
+
+Réponds UNIQUEMENT avec ce JSON valide — aucun texte avant ou après :
+
+{
+  "marketType": "Marché réel | Indice synthétique",
+  "instrument": "nom exact visible ou Non identifié",
+  "timeframe": "${tf || 'Non précisé'}",
+  "structure": {
+    "trend": "Haussière | Baissière | Range",
+    "lastShift": "BOS ou CHoCH avec niveau (10 mots max)",
+    "premiumDiscount": "position du prix dans le range (10 mots max)"
+  },
+  "priceRange": {
+    "high": prix le plus haut visible sur le graphique LTF (ou unique) (nombre),
+    "low": prix le plus bas visible sur le graphique LTF (ou unique) (nombre)
+  },
+  "multiTimeframe": {
+    "htf": { "bias": "Haussier | Baissier | Neutre", "note": "contexte HTF (8 mots max)" },
+    "mtf": { "bias": "Haussier | Baissier | Neutre", "note": "contexte MTF (8 mots max)" },
+    "ltf": { "bias": "Haussier | Baissier | Neutre", "note": "contexte LTF (8 mots max)" }
+  },
+  "score": nombre entre 0 et 100 (force du setup : confluences + alignement MTF + clarté structure),
+  "scoreDetails": "explication du score (10 mots max)",
+  "trapZones": [
+    {
+      "label": "niveau + nom court",
+      "type": "Order Block | FVG | Breaker Block | Mitigation Block | Liquidity Pool",
+      "price": prix exact (nombre),
+      "retailView": "ce que le retail voit (8 mots max)",
+      "smartMoneyView": "réalité SMC (8 mots max)",
+      "scenario": "piège probable (8 mots max)"
+    }
+  ],
+  "reversalZones": [
+    {
+      "label": "niveau + nom court",
+      "price": prix exact (nombre),
+      "priceHigh": prix haut de la zone (nombre, optionnel),
+      "priceLow": prix bas de la zone (nombre, optionnel),
+      "confluences": ["confluence 1", "confluence 2", "confluence 3"],
+      "direction": "Haussier | Baissier",
+      "strength": "Faible | Moyenne | Forte",
+      "confluenceCount": nombre de confluences (entier)
+    }
+  ],
+  "criticalConfluence": {
+    "present": true ou false,
+    "price": prix (nombre ou null),
+    "note": "description zone critique (10 mots max) ou null"
+  },
+  "stopLoss": {
+    "buy": prix SL haussier (nombre ou null),
+    "sell": prix SL baissier (nombre ou null),
+    "note": "logique du stop (10 mots max)"
+  },
+  "riskReward": {
+    "buy": { "entry": nombre, "sl": nombre, "tp1": nombre, "tp2": nombre, "tpFinal": nombre, "rrTp1": "ex: 1:2.1", "rrFinal": "ex: 1:4.5" },
+    "sell": { "entry": nombre, "sl": nombre, "tp1": nombre, "tp2": nombre, "tpFinal": nombre, "rrTp1": "ex: 1:1.8", "rrFinal": "ex: 1:3.2" }
+  },
+  "spikeAlert": {
+    "present": true ou false,
+    "direction": "Spike haussier | Spike baissier | null",
+    "note": "conseil protection (10 mots max) ou null"
+  },
+  "exitPoints": {
+    "buy": {
+      "tp1": { "level": "niveau string", "price": nombre, "reason": "raison (8 mots max)" },
+      "tp2": { "level": "niveau string", "price": nombre, "reason": "raison (8 mots max)" },
+      "tpFinal": { "level": "niveau string", "price": nombre, "reason": "raison (8 mots max)" }
+    },
+    "sell": {
+      "tp1": { "level": "niveau string", "price": nombre, "reason": "raison (8 mots max)" },
+      "tp2": { "level": "niveau string", "price": nombre, "reason": "raison (8 mots max)" },
+      "tpFinal": { "level": "niveau string", "price": nombre, "reason": "raison (8 mots max)" }
+    },
+    "earlyExitSignal": "signe essoufflement (10 mots max)"
+  },
+  "smartMoneyReading": "3 phrases directes sur le narratif et la décision à prendre",
+  "invalidation": "niveau exact qui invalide tout"
+}
+
+Règles : max 2 trapZones, max 2 reversalZones. priceRange = bornes EXACTES du graphique LTF. Tous les price = nombres réels. riskReward = RR calculés réels. score >= 70 fort, 50-69 moyen, <50 skip. criticalConfluence si 3+ confluences même niveau. Boom/Crash/Jump = spikeAlert true. JSON pur.`;
+}
+
+// ── STATE ──────────────────────────────────────────────────────────
+let currentTf = 'M5';
+let currentImageDataUrl = null;
+let currentAnalysis = null;
+
+// ── DOM ────────────────────────────────────────────────────────────
+const stage=document.getElementById('stage');
+const preview=document.getElementById('preview');
+const imgWrap=document.getElementById('imgWrap');
+const cvs=document.getElementById('overlay');
+const promptTa=document.getElementById('promptTa');
+const copyBtn=document.getElementById('copyBtn');
+const selBtn=document.getElementById('selBtn');
+const jsonTa=document.getElementById('jsonTa');
+const renderBtn=document.getElementById('renderBtn');
+const errBox=document.getElementById('errBox');
+const results=document.getElementById('results');
+const resDivider=document.getElementById('resDivider');
+const saveWrap=document.getElementById('saveWrap');
+const saveBtn=document.getElementById('saveBtn');
+const resetBtn=document.getElementById('resetBtn');
+
+promptTa.value = buildPrompt(currentTf);
+
+// ── TABS ───────────────────────────────────────────────────────────
+function switchTab(t){
+  ['analyse','journal','stats'].forEach(x=>{
+    document.getElementById('page'+x[0].toUpperCase()).style.display = t===x?'':'none';
+    document.getElementById('tab'+x[0].toUpperCase()).classList.toggle('active', t===x);
+  });
+  if(t==='journal') renderJournal();
+  if(t==='stats') renderStats();
+}
+
+// ── SLOTS STATE ────────────────────────────────────────────────────
+const slots = {
+  htf: { tf:'H1', imageDataUrl:null },
+  mtf: { tf:'M15', imageDataUrl:null },
+  ltf: { tf:'M5',  imageDataUrl:null }
+};
+
+document.querySelectorAll('.slot-tf-row').forEach(row=>{
+  const slotId = row.dataset.slot;
+  row.addEventListener('click', e=>{
+    const btn = e.target.closest('.tf-btn');
+    if(!btn) return;
+    row.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    slots[slotId].tf = btn.dataset.tf;
+    updatePrompt();
+  });
+});
+
+['htf','mtf','ltf'].forEach(id=>{
+  const dzEl = document.getElementById('dz-'+id);
+  const fiEl = document.getElementById('fi-'+id);
+  dzEl.addEventListener('click', ()=>fiEl.click());
+  dzEl.addEventListener('dragover', e=>{e.preventDefault();dzEl.style.background='var(--s2)';});
+  dzEl.addEventListener('dragleave', ()=>{dzEl.style.background='';});
+  dzEl.addEventListener('drop', e=>{
+    e.preventDefault();dzEl.style.background='';
+    if(e.dataTransfer.files[0]) loadSlotImg(id, e.dataTransfer.files[0]);
+  });
+  fiEl.addEventListener('change', e=>{
+    if(e.target.files[0]) loadSlotImg(id, e.target.files[0]);
+  });
+});
+
+function loadSlotImg(slotId, file){
+  if(!file.type.startsWith('image/')){showErr('Fichier invalide.');return;}
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    slots[slotId].imageDataUrl = ev.target.result;
+    document.getElementById('dz-'+slotId).style.display='none';
+    const prev = document.getElementById('prev-'+slotId);
+    prev.style.display='block';
+    document.getElementById('img-'+slotId).src = ev.target.result;
+    document.getElementById('slot-'+slotId).classList.add('loaded');
+    updateMainPreview();
+    updatePrompt();
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearSlot(slotId){
+  slots[slotId].imageDataUrl = null;
+  document.getElementById('dz-'+slotId).style.display='';
+  document.getElementById('prev-'+slotId).style.display='none';
+  document.getElementById('fi-'+slotId).value='';
+  document.getElementById('slot-'+slotId).classList.remove('loaded');
+  updateMainPreview();
+  updatePrompt();
+}
+
+function updateMainPreview(){
+  const main = slots.ltf.imageDataUrl||slots.mtf.imageDataUrl||slots.htf.imageDataUrl;
+  if(main){
+    preview.src=main;
+    currentImageDataUrl=main;
+    stage.classList.add('active');
+  } else {
+    stage.classList.remove('active');
+    currentImageDataUrl=null;
+  }
+}
+
+function updatePrompt(){
+  const loaded=[];
+  if(slots.htf.imageDataUrl) loaded.push(`HTF (${slots.htf.tf})`);
+  if(slots.mtf.imageDataUrl) loaded.push(`MTF (${slots.mtf.tf})`);
+  if(slots.ltf.imageDataUrl) loaded.push(`LTF (${slots.ltf.tf})`);
+  const tfDesc = loaded.length>0?loaded.join(' + '):'Non précisé';
+  promptTa.value = buildPrompt(tfDesc, loaded.length);
+}
+
+// ── COPY PROMPT ────────────────────────────────────────────────────
+copyBtn.addEventListener('click',()=>{
+  const txt=promptTa.value;
+  promptTa.select();
+  let ok=false;
+  try{ok=document.execCommand('copy');}catch(e){}
+  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>flash(copyBtn)).catch(()=>selFallback());return;}
+  if(ok)flash(copyBtn);else selFallback();
+});
+selBtn.addEventListener('click',()=>{promptTa.focus();promptTa.setSelectionRange(0,promptTa.value.length);});
+function flash(b){const o=b.textContent;b.textContent='✓ Copié';b.classList.add('ok');setTimeout(()=>{b.textContent=o;b.classList.remove('ok');},1800);}
+function selFallback(){promptTa.focus();promptTa.setSelectionRange(0,promptTa.value.length);showErr('Copie bloquée — texte sélectionné, utilise ton menu.');}
+
+// ── RENDER JSON ────────────────────────────────────────────────────
+renderBtn.addEventListener('click',()=>{
+  hideErr();
+  let raw=jsonTa.value.trim();
+  if(!raw){showErr('Colle le JSON de Claude.');return;}
+  raw=raw.replace(/^```json/i,'').replace(/^```/,'').replace(/```$/,'').trim();
+  const s=raw.indexOf('{'),e=raw.lastIndexOf('}');
+  if(s<0||e<0){showErr('Aucun JSON valide.');return;}
+  raw=raw.substring(s,e+1);
+  let r;
+  try{r=JSON.parse(raw);}catch(ex){showErr('JSON invalide : '+ex.message);return;}
+  if(r.error){showErr('Lecture impossible : '+r.error);return;}
+  currentAnalysis=r;
+  drawOverlay(r);
+  renderResults(r);
+});
+
+// ── CANVAS OVERLAY ─────────────────────────────────────────────────
+function drawOverlay(r){
+  const high=r.priceRange?.high, low=r.priceRange?.low;
+  if(typeof high!=='number'||typeof low!=='number'||high===low) return;
+
+  function doDrawWhenReady(){
+    const ratio=preview.naturalHeight/preview.naturalWidth;
+    const W=imgWrap.offsetWidth;
+    const H=W*ratio;
+    cvs.width=W; cvs.height=H;
+    cvs.style.width=W+'px'; cvs.style.height=H+'px';
+    const ctx=cvs.getContext('2d');
+    ctx.clearRect(0,0,W,H);
+
+    function priceY(p){return((high-p)/(high-low))*H;}
+    function pNum(v){
+      if(typeof v==='number') return v;
+      if(typeof v==='string'){const n=parseFloat(v.replace(/\s/g,'').replace(',','.'));return isNaN(n)?null:n;}
+      return null;
+    }
+
+    function drawLine(price,color,dash,lw,label,side){
+      const y=priceY(price);
+      if(y<-20||y>H+20) return;
+      ctx.save();
+      ctx.strokeStyle=color;ctx.lineWidth=lw||1.5;
+      ctx.setLineDash(dash||[]);
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+      ctx.setLineDash([]);
+      const fs=10;
+      ctx.font=`600 ${fs}px "IBM Plex Mono",monospace`;
+      const tw=ctx.measureText(label).width;
+      const pad=5,lh=fs+7;
+      const lx=side==='left'?5:W-tw-pad*2-4;
+      const ly=Math.max(1,Math.min(H-lh-1,y-lh/2));
+      ctx.fillStyle='rgba(0,0,0,0.92)';
+      ctx.fillRect(lx,ly,tw+pad*2,lh);
+      ctx.fillStyle=color;
+      ctx.fillText(label,lx+pad,ly+lh-4);
+      ctx.restore();
+    }
+
+    function drawRect(pHigh,pLow,color){
+      const y1=priceY(pHigh),y2=priceY(pLow);
+      ctx.save();
+      ctx.fillStyle=color.replace(')',',0.1)').replace('rgb','rgba')||'rgba(255,255,255,0.1)';
+      ctx.fillRect(0,y1,W,y2-y1);
+      ctx.restore();
+    }
+
+    (r.trapZones||[]).forEach((z,i)=>{
+      const p=pNum(z.price);if(p===null)return;
+      drawLine(p,'#FFAA00',[5,4],1.5,'⚠ '+z.label,i%2===0?'left':'right');
+    });
+
+    (r.reversalZones||[]).forEach((z,i)=>{
+      const p=pNum(z.price);if(p===null)return;
+      const isBuy=(z.direction||'').toLowerCase().includes('haussier');
+      const col=isBuy?'#00FF88':'#FF4466';
+      if(typeof z.priceHigh==='number'&&typeof z.priceLow==='number'){
+        drawRect(z.priceHigh,z.priceLow,col);
+      }
+      const lbl=(isBuy?'▲ BUY ':'▼ SELL ')+z.label;
+      drawLine(p,col,null,1.8,lbl,i%2===0?'right':'left');
+    });
+
+    if(r.criticalConfluence?.present&&pNum(r.criticalConfluence.price)!==null){
+      drawLine(pNum(r.criticalConfluence.price),'#FFAA00',[3,3],2,'⚡ CRITIQUE '+r.criticalConfluence.price,'left');
+    }
+
+    if(r.stopLoss){
+      const slb=pNum(r.stopLoss.buy),sls=pNum(r.stopLoss.sell);
+      if(slb!==null)drawLine(slb,'#BB88FF',[6,3],1.5,'SL BUY '+slb,'right');
+      if(sls!==null)drawLine(sls,'#BB88FF',[6,3],1.5,'SL SELL '+sls,'left');
+    }
+
+    const ep=r.exitPoints||{};
+    [ep.buy?.tp1,ep.buy?.tp2,ep.buy?.tpFinal].filter(Boolean).forEach((tp,i)=>{
+      const p=pNum(tp.price??tp.level);if(p===null)return;
+      drawLine(p,'#44AAFF',[4,3],1.2,['TP1','TP2','TPF'][i]+' B '+tp.level,'right');
+    });
+    [ep.sell?.tp1,ep.sell?.tp2,ep.sell?.tpFinal].filter(Boolean).forEach((tp,i)=>{
+      const p=pNum(tp.price??tp.level);if(p===null)return;
+      drawLine(p,'#44AAFF',[4,3],1.2,['TP1','TP2','TPF'][i]+' S '+tp.level,'left');
+    });
+  }
+
+  if(preview.complete&&preview.naturalWidth>0){
+    requestAnimationFrame(()=>requestAnimationFrame(doDrawWhenReady));
+  } else {
+    preview.onload=()=>requestAnimationFrame(()=>requestAnimationFrame(doDrawWhenReady));
+  }
+}
+window.addEventListener('resize',()=>{if(currentAnalysis)drawOverlay(currentAnalysis);});
+
+// ── RENDER RESULTS ─────────────────────────────────────────────────
+function scoreColor(s){return s>=70?'var(--green)':s>=50?'var(--amber)':'var(--red)';}
+function scoreVerdict(s){return s>=70?'SETUP FORT — TRADEABLE':s>=50?'SETUP MOYEN — PRUDENCE':'SETUP FAIBLE — SKIP';}
+
+function renderResults(r){
+  const isSynth=(r.marketType||'').toLowerCase().includes('synth');
+  let h='';
+
+  // Badge
+  h+=`<div class="badge ${isSynth?'synth':''}"><span class="bdot"></span><span class="btype">${esc(r.marketType||'—')}</span><span class="bsep">·</span><span class="binstr">${esc(r.instrument||'—')}</span><span class="bsep">·</span><span class="binstr">${esc(r.timeframe||currentTf)}</span></div>`;
+
+  // Score
+  const score=typeof r.score==='number'?r.score:0;
+  const sc=scoreColor(score);
+  const circ=2*Math.PI*20;
+  const dash=((score/100)*circ).toFixed(1);
+  h+=`<div class="score-wrap">
+    <div class="score-circle">
+      <svg width="56" height="56" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r="20" fill="none" stroke="var(--border2)" stroke-width="3"/>
+        <circle cx="28" cy="28" r="20" fill="none" stroke="${sc}" stroke-width="3" stroke-dasharray="${dash} ${circ}" stroke-linecap="square"/>
+      </svg>
+      <div class="score-num" style="color:${sc}">${score}</div>
+    </div>
+    <div>
+      <div class="score-label" style="color:${sc}">Score de confluences</div>
+      <div class="score-detail">${esc(r.scoreDetails||'')}</div>
+      <div class="score-verdict" style="color:${sc};border-color:${sc}">${scoreVerdict(score)}</div>
+    </div>
+  </div>`;
+
+  // MTF
+  if(r.multiTimeframe){
+    const m=r.multiTimeframe;
+    function biasCol(b){return(b||'').includes('Haussier')?'var(--green)':(b||'').includes('Baissier')?'var(--red)':'var(--dim)';}
+    h+=`<div class="sec"><div class="sec-title"><span class="sdot" style="background:var(--teal)"></span><span style="color:var(--teal)">Multi-Timeframe</span></div>
+    <div class="mtf-grid">
+      <div class="mtf-card"><div class="mtf-tf">HTF</div><div class="mtf-bias" style="color:${biasCol(m.htf?.bias)}">${esc(m.htf?.bias||'—')}</div><div class="mtf-note">${esc(m.htf?.note||'')}</div></div>
+      <div class="mtf-card"><div class="mtf-tf">MTF</div><div class="mtf-bias" style="color:${biasCol(m.mtf?.bias)}">${esc(m.mtf?.bias||'—')}</div><div class="mtf-note">${esc(m.mtf?.note||'')}</div></div>
+      <div class="mtf-card"><div class="mtf-tf">LTF</div><div class="mtf-bias" style="color:${biasCol(m.ltf?.bias)}">${esc(m.ltf?.bias||'—')}</div><div class="mtf-note">${esc(m.ltf?.note||'')}</div></div>
+    </div></div>`;
+  }
+
+  // Readout
+  h+=`<div class="readout">
+    <div class="rc"><div class="rc-l">Structure</div><div class="rc-v">${esc(r.structure?.trend||'—')}</div></div>
+    <div class="rc"><div class="rc-l">Dernier shift</div><div class="rc-v m">${esc(r.structure?.lastShift||'—')}</div></div>
+    <div class="rc"><div class="rc-l">P/D Zone</div><div class="rc-v m">${esc(r.structure?.premiumDiscount||'—')}</div></div>
+  </div>`;
+
+  // Confluence critique
+  if(r.criticalConfluence?.present){
+    h+=`<div class="conf-alert"><span class="conf-icon">⚡</span><div><div class="conf-title">ZONE CRITIQUE — Confluence maximale</div><div class="conf-body">${esc(r.criticalConfluence.note||'')} · ${esc(String(r.criticalConfluence.price||''))}</div></div></div>`;
+  }
+
+  // Spike
+  if(r.spikeAlert?.present){
+    h+=`<div class="spike"><span style="font-size:16px;flex-shrink:0;line-height:1.3;">⚡</span><div><div class="spd">${esc(r.spikeAlert.direction||'Spike')}</div><div class="spn">${esc(r.spikeAlert.note||'')}</div></div></div>`;
+  }
+
+  // Pièges
+  if((r.trapZones||[]).length){
+    h+=`<div class="sec"><div class="sec-title"><span class="sdot" style="background:var(--amber)"></span><span style="color:var(--amber)">Zones de piège</span></div><div class="grid">`;
+    r.trapZones.forEach(z=>{
+      h+=`<div class="zcard trap">
+        <div class="zh"><div class="zlabel">${esc(z.label||'')}</div><div class="ztype">${esc(z.type||'')}</div></div>
+        <div class="zrow"><span class="who">Vue retail</span>${esc(z.retailView||'')}</div>
+        <div class="zrow sm"><span class="who">Réalité SMC</span>${esc(z.smartMoneyView||'')}</div>
+        <div class="zrow sc">${esc(z.scenario||'')}</div>
+      </div>`;
+    });
+    h+=`</div></div>`;
+  }
+
+  // Retournements
+  if((r.reversalZones||[]).length){
+    h+=`<div class="sec"><div class="sec-title"><span class="sdot" style="background:var(--green)"></span><span style="color:var(--green)">Zones de retournement</span></div><div class="grid two">`;
+    r.reversalZones.forEach(z=>{
+      const isBuy=(z.direction||'').toLowerCase().includes('haussier');
+      const col=isBuy?'var(--green)':'var(--red)';
+      const lbl=isBuy?'▲ BUY':'▼ SELL';
+      const n={Faible:1,Moyenne:2,Forte:3}[z.strength]||1;
+      const bars=[1,2,3].map(i=>`<span style="${i<=n?'background:'+col:''}"></span>`).join('');
+      h+=`<div class="zcard" style="border-left:2px solid ${col}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+          <div class="zlabel">${esc(z.label||'')}</div>
+          <span class="dl" style="color:${col}">${lbl}</span>
+        </div>
+        <div class="ctags">${(z.confluences||[]).map(c=>`<span class="ctag" style="color:${col};border-color:${col}44;background:${col}14">${esc(c)}</span>`).join('')}</div>
+        <div class="srow"><div class="sbars">${bars}</div><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim)">${esc(z.strength||'')}</span></div>
+      </div>`;
+    });
+    h+=`</div></div>`;
+  }
+
+  // RR
+  if(r.riskReward){
+    const rb=r.riskReward.buy,rs=r.riskReward.sell;
+    h+=`<div class="sec"><div class="sec-title"><span class="sdot" style="background:var(--teal)"></span><span style="color:var(--teal)">Risk / Reward</span></div><div class="rr-row">`;
+    if(rb){
+      h+=`<div class="rr-card"><div class="rr-label">RR BUY TP1</div><div class="rr-val" style="color:var(--green)">${esc(rb.rrTp1||'—')}</div></div>`;
+      h+=`<div class="rr-card"><div class="rr-label">RR BUY Final</div><div class="rr-val" style="color:var(--green)">${esc(rb.rrFinal||'—')}</div></div>`;
+    }
+    if(rs){
+      h+=`<div class="rr-card"><div class="rr-label">RR SELL TP1</div><div class="rr-val" style="color:var(--red)">${esc(rs.rrTp1||'—')}</div></div>`;
+      h+=`<div class="rr-card"><div class="rr-label">RR SELL Final</div><div class="rr-val" style="color:var(--red)">${esc(rs.rrFinal||'—')}</div></div>`;
+    }
+    h+=`</div></div>`;
+  }
+
+  // Stop Loss
+  if(r.stopLoss){
+    h+=`<div class="sec"><div class="sec-title"><span class="sdot" style="background:var(--violet)"></span><span style="color:var(--violet)">Stop Loss</span></div>
+    <div class="ladder">
+      ${r.stopLoss.buy!=null?`<div class="lrow"><div class="ltag" style="color:var(--green)">SL BUY</div><div><div class="llvl">${esc(String(r.stopLoss.buy))}</div></div></div>`:''}
+      ${r.stopLoss.sell!=null?`<div class="lrow"><div class="ltag" style="color:var(--red)">SL SELL</div><div><div class="llvl">${esc(String(r.stopLoss.sell))}</div></div></div>`:''}
+      <div class="lrow"><div class="ltag" style="color:var(--faint)">Logique</div><div><div class="lrsn">${esc(r.stopLoss.note||'')}</div></div></div>
+    </div></div>`;
+  }
+
+  // TP
+  const ep=r.exitPoints||{};
+  const hasBuy=ep.buy&&(ep.buy.tp1||ep.buy.tp2||ep.buy.tpFinal);
+  const hasSell=ep.sell&&(ep.sell.tp1||ep.sell.tp2||ep.sell.tpFinal);
+  if(hasBuy||hasSell){
+    h+=`<div class="sec"><div class="sec-title"><span class="sdot" style="background:var(--blue)"></span><span style="color:var(--blue)">Points de sortie</span></div>`;
+    if(hasBuy){
+      h+=`<div class="slabel" style="color:var(--green);margin-bottom:4px;">▲ BUY</div>
+      <div class="ladder" style="margin-bottom:10px;">
+        ${xrow('TP1',ep.buy.tp1,'var(--green)')}
+        ${xrow('TP2',ep.buy.tp2,'var(--green)')}
+        ${xrow('TP FINAL',ep.buy.tpFinal,'var(--green)')}
+      </div>`;
+    }
+    if(hasSell){
+      h+=`<div class="slabel" style="color:var(--red);margin-bottom:4px;">▼ SELL</div>
+      <div class="ladder" style="margin-bottom:10px;">
+        ${xrow('TP1',ep.sell.tp1,'var(--red)')}
+        ${xrow('TP2',ep.sell.tp2,'var(--red)')}
+        ${xrow('TP FINAL',ep.sell.tpFinal,'var(--red)')}
+      </div>`;
+    }
+    if(ep.earlyExitSignal){
+      h+=`<div class="ladder"><div class="lrow"><div class="ltag" style="color:var(--faint)">SORTIE ⚠</div><div><div class="lrsn">${esc(ep.earlyExitSignal)}</div></div></div></div>`;
+    }
+    h+=`</div>`;
+  }
+
+  // Lecture SMC
+  if(r.smartMoneyReading){
+    h+=`<div class="sec"><div class="sec-title"><span class="sdot" style="background:var(--text)"></span><span>Lecture Smart Money</span></div>
+    <div class="reading">${esc(r.smartMoneyReading)}</div></div>`;
+  }
+
+  // Invalidation
+  if(r.invalidation){
+    h+=`<div class="inval"><b>Invalidation —</b> ${esc(r.invalidation)}</div>`;
+  }
+
+  results.innerHTML=h;
+  results.classList.add('on');
+  resDivider.style.display='block';
+  saveWrap.style.display='block';
+  resetBtn.style.display='block';
+  results.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function xrow(label,data,col){
+  if(!data)return'';
+  return`<div class="lrow"><div class="ltag" style="color:${col}">${label}</div><div><div class="llvl">${esc(data.level||'')}</div><div class="lrsn">${esc(data.reason||'')}</div></div></div>`;
+}
+
+// ── JOURNAL ────────────────────────────────────────────────────────
+function loadJournal(){try{return JSON.parse(localStorage.getItem('sm_journal')||'[]');}catch(e){return[];}}
+function saveJournalData(list){localStorage.setItem('sm_journal',JSON.stringify(list));}
+function updateTabCounts(){
+  const list=loadJournal();
+  document.getElementById('tabJ').textContent=`Journal (${list.length})`;
+}
+
+saveBtn.addEventListener('click',()=>{
+  if(!currentAnalysis){showErr('Aucune analyse à sauvegarder.');return;}
+  const list=loadJournal();
+  const entry={
+    id:Date.now(),
+    date:new Date().toISOString(),
+    instrument:currentAnalysis.instrument||'—',
+    timeframe:currentAnalysis.timeframe||currentTf,
+    trend:currentAnalysis.structure?.trend||'—',
+    score:currentAnalysis.score||0,
+    rrBuy:currentAnalysis.riskReward?.buy?.rrFinal||null,
+    rrSell:currentAnalysis.riskReward?.sell?.rrFinal||null,
+    result:null,
+    analysis:currentAnalysis,
+    imageDataUrl:currentImageDataUrl||null
+  };
+  list.unshift(entry);
+  if(list.length>100)list.pop();
+  saveJournalData(list);
+  flash(saveBtn);
+  updateTabCounts();
+});
+
+function renderJournal(){
+  const list=loadJournal();
+  const el=document.getElementById('jlist');
+  if(!list.length){el.innerHTML='<div class="jempty">Aucune analyse sauvegardée.</div>';return;}
+  el.innerHTML=list.map(e=>{
+    const d=new Date(e.date);
+    const ds=d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    const tc=e.trend==='Baissière'?'var(--red)':e.trend==='Haussière'?'var(--green)':'var(--dim)';
+    const sc=scoreColor(e.score||0);
+    const thumb=e.imageDataUrl
+      ?`<img class="jthumb" src="${e.imageDataUrl}" alt="">`
+      :`<div class="jthumb" style="display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:9px;color:var(--faint);">IMG</div>`;
+    const resHtml=`<div style="display:flex;gap:5px;margin-top:6px;">
+      <button onclick="setResult(event,${e.id},'win')" style="font-size:10px;padding:3px 8px;border:1px solid ${e.result==='win'?'var(--green)':'var(--border)'};background:${e.result==='win'?'rgba(0,255,136,.1)':'transparent'};color:${e.result==='win'?'var(--green)':'var(--faint)'};cursor:pointer;font-family:monospace;">✓ TP</button>
+      <button onclick="setResult(event,${e.id},'loss')" style="font-size:10px;padding:3px 8px;border:1px solid ${e.result==='loss'?'var(--red)':'var(--border)'};background:${e.result==='loss'?'rgba(255,68,102,.1)':'transparent'};color:${e.result==='loss'?'var(--red)':'var(--faint)'};cursor:pointer;font-family:monospace;">✗ SL</button>
+      <button onclick="setResult(event,${e.id},'be')" style="font-size:10px;padding:3px 8px;border:1px solid ${e.result==='be'?'var(--amber)':'var(--border)'};background:${e.result==='be'?'rgba(255,170,0,.1)':'transparent'};color:${e.result==='be'?'var(--amber)':'var(--faint)'};cursor:pointer;font-family:monospace;">~ BE</button>
+    </div>`;
+    return`<div class="jitem" onclick="loadEntry(${e.id})">
+      <div class="jhead">
+        ${thumb}
+        <div class="jinfo">
+          <div class="jinstr">${esc(e.instrument)} <span style="color:var(--faint);font-size:10px;">${esc(e.timeframe||'')}</span></div>
+          <div class="jdate">${esc(ds)}</div>
+          <div class="jmeta">
+            <span class="jtag" style="color:${tc};border-color:${tc}44;background:${tc}14">${esc(e.trend)}</span>
+            <span class="jtag" style="color:${sc};border-color:${sc}44;background:${sc}14">Score ${e.score||0}</span>
+            ${e.rrBuy?`<span class="jtag" style="color:var(--green);border-color:#00FF8844;background:#00FF8814">B ${esc(e.rrBuy)}</span>`:''}
+            ${e.rrSell?`<span class="jtag" style="color:var(--red);border-color:#FF446644;background:#FF446614">S ${esc(e.rrSell)}</span>`:''}
+          </div>
+          ${resHtml}
+        </div>
+        <button class="jdel" onclick="delEntry(event,${e.id})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setResult(evt,id,res){
+  evt.stopPropagation();
+  const list=loadJournal();
+  const e=list.find(x=>x.id===id);
+  if(e){e.result=e.result===res?null:res;saveJournalData(list);renderJournal();renderStats();}
+}
+
+function loadEntry(id){
+  const e=loadJournal().find(x=>x.id===id);
+  if(!e)return;
+  switchTab('analyse');
+  currentAnalysis=e.analysis;
+  currentImageDataUrl=e.imageDataUrl;
+  if(e.imageDataUrl){
+    preview.src=e.imageDataUrl;
+    preview.onload=()=>drawOverlay(e.analysis);
+    stage.classList.add('active');
+  }
+  renderResults(e.analysis);
+}
+
+function delEntry(evt,id){
+  evt.stopPropagation();
+  if(!confirm('Supprimer cette analyse ?'))return;
+  saveJournalData(loadJournal().filter(x=>x.id!==id));
+  updateTabCounts();renderJournal();renderStats();
+}
+
+// ── STATS ──────────────────────────────────────────────────────────
+function renderStats(){
+  const list=loadJournal();
+  const withResult=list.filter(x=>x.result);
+  const wins=withResult.filter(x=>x.result==='win').length;
+  const losses=withResult.filter(x=>x.result==='loss').length;
+  const bes=withResult.filter(x=>x.result==='be').length;
+  const total=wins+losses+bes;
+  const wr=total>0?Math.round((wins/total)*100):0;
+  const avgScore=list.length>0?Math.round(list.reduce((s,e)=>s+(e.score||0),0)/list.length):0;
+
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-val" style="color:var(--green)">${wr}%</div><div class="stat-label">Win Rate</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--green)">${wins}</div><div class="stat-label">TP atteints</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--red)">${losses}</div><div class="stat-label">SL touchés</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:${scoreColor(avgScore)}">${avgScore}</div><div class="stat-label">Score moyen</div></div>`;
+
+  const recent=list.filter(x=>x.result).slice(0,10);
+  const el=document.getElementById('statsJlist');
+  if(!recent.length){el.innerHTML='<div class="jempty">Enregistre des résultats dans le Journal.</div>';return;}
+  el.innerHTML=recent.map(e=>{
+    const col=e.result==='win'?'var(--green)':e.result==='loss'?'var(--red)':'var(--amber)';
+    const lbl=e.result==='win'?'✓ TP':e.result==='loss'?'✗ SL':'~ BE';
+    return`<div class="jitem">
+      <div class="jhead">
+        <div class="jinfo">
+          <div class="jinstr">${esc(e.instrument)} · ${esc(e.timeframe||'')}</div>
+          <div class="jmeta">
+            <span class="jtag" style="color:${col};border-color:${col}44;background:${col}14">${lbl}</span>
+            <span class="jtag" style="color:${scoreColor(e.score||0)};border-color:#44444488">Score ${e.score||0}</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── RESET ──────────────────────────────────────────────────────────
+resetBtn.addEventListener('click',()=>{
+  jsonTa.value='';
+  results.innerHTML='';results.classList.remove('on');
+  resDivider.style.display='none';
+  saveWrap.style.display='none';
+  resetBtn.style.display='none';
+  stage.classList.remove('active');
+  const ctx=cvs.getContext('2d');ctx.clearRect(0,0,cvs.width,cvs.height);
+  currentAnalysis=null;currentImageDataUrl=null;
+  hideErr();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+function showErr(m){errBox.textContent=m;errBox.classList.add('on');}
+function hideErr(){errBox.classList.remove('on');errBox.textContent='';}
+function esc(s){if(typeof s!=='string')return String(s||'');return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+updateTabCounts();
+</script>
+
+<!-- SERVICE WORKER INLINE -->
+<script>
+if('serviceWorker' in navigator){
+  const swCode = `
+const CACHE = 'sm-v1';
+const ASSETS = [location.href];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+  self.skipWaiting();
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+  ));
+  self.clients.claim();
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(r => r || fetch(e.request))
+  );
+});
+  `;
+  const blob = new Blob([swCode], {type:'application/javascript'});
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl, {scope:'./'})
+    .then(r => console.log('SW SMART MONEY OK'))
+    .catch(e => console.warn('SW KO:', e));
+}
+</script>
+</body>
+</html>
